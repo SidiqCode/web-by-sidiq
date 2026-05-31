@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>confess. — by Sidiq</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+
+<!-- HEADER -->
+<header>
+  <span class="header-icon">🌸</span>
+  <span class="header-title">confess.</span>
+  <span class="header-by">— by Sidiq</span>
+</header>
+
+<!-- PAGE 1: BOUQUET -->
+<div id="page1">
+  <canvas id="petal-canvas"></canvas>
+
+  <div class="scene">
+    <!-- Bouquet SVG -->
+    <div class="bouquet-wrap" id="bouquet-wrap" onclick="openEnvelope()">
+      <svg width="360" height="500" viewBox="0 0 400 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Wrapping Paper (cone) -->
+        <path d="M110 530 L200 280 L290 530 Z" fill="#f9d0df" stroke="rgba(194,82,110,0.2)" stroke-width="1"/>
+        <path d="M110 530 L200 330 L290 530 Z" fill="#fde8ef" opacity="0.5"/>
+        <!-- Wrapper pattern lines -->
+        <path d="M155 530 L200 330 L200 530" stroke="rgba(194,82,110,0.12)" stroke-width="1"/>
+        <path d="M245 530 L200 330 L200 530" stroke="rgba(194,82,110,0.12)" stroke-width="1"/>
+
+        <!-- Ribbon -->
+        <path d="M160 440 C130 420 130 475 200 455 C270 475 270 420 240 440 L200 455 Z" fill="#c2526e"/>
+        <path d="M182 455 L170 510 L200 478 L230 510 L218 455" fill="#c2526e"/>
+        <circle cx="200" cy="450" r="14" fill="#8b2845"/>
+
+        <!-- Stems -->
+        <path d="M190 450 C192 380 175 320 155 250" stroke="#3d5c3a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M200 450 C200 380 200 320 200 255" stroke="#4a6741" stroke-width="6" stroke-linecap="round"/>
+        <path d="M210 450 C208 380 225 320 245 250" stroke="#3d5c3a" stroke-width="5" stroke-linecap="round"/>
+        <!-- extra stems -->
+        <path d="M195 448 C185 380 165 335 130 260" stroke="#4a6741" stroke-width="4" stroke-linecap="round"/>
+        <path d="M205 448 C215 380 235 335 270 260" stroke="#3d5c3a" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Rich Leaves -->
+        <path d="M145 390 C100 365 78 420 132 442 C100 472 152 460 145 390Z" fill="#4a9e48"/>
+        <path d="M255 398 C300 373 322 428 268 450 C300 480 248 468 255 398Z" fill="#6dbf6b"/>
+        <path d="M175 340 C143 318 132 360 165 372 C140 395 186 382 175 340Z" fill="#6dbf6b" opacity="0.9"/>
+        <path d="M225 348 C258 326 268 368 235 380 C260 403 214 390 225 348Z" fill="#4a9e48" opacity="0.9"/>
+        <path d="M118 300 C84 280 72 334 106 346 C76 368 130 356 118 300Z" fill="#6dbf6b"/>
+        <path d="M282 308 C316 288 328 342 294 354 C324 376 270 364 282 308Z" fill="#4a9e48"/>
+
+        <!-- Large Roses (5) -->
+        <!-- Center (highest) -->
+        <g transform="translate(200 158)">
+          <circle r="58" fill="#ffb7cc"/>
+          <ellipse rx="36" ry="28" fill="#ff8fad" opacity="0.65"/>
+          <ellipse rx="20" ry="16" fill="#c2526e" opacity="0.2"/>
+          <circle r="10" fill="#8b2845" opacity="0.18"/>
+        </g>
+        <!-- Left of center -->
+        <g transform="translate(148 210)">
+          <circle r="50" fill="#ff8fad"/>
+          <ellipse rx="30" ry="24" fill="#ffb7cc" opacity="0.6"/>
+          <circle r="10" fill="#8b2845" opacity="0.15"/>
+        </g>
+        <!-- Right of center -->
+        <g transform="translate(252 210)">
+          <circle r="50" fill="#ff8fad"/>
+          <ellipse rx="30" ry="24" fill="#ffb7cc" opacity="0.6"/>
+          <circle r="10" fill="#8b2845" opacity="0.15"/>
+        </g>
+        <!-- Far left -->
+        <g transform="translate(112 248)">
+          <circle r="42" fill="#ffc4d3"/>
+          <ellipse rx="25" ry="20" fill="#ff8fad" opacity="0.55"/>
+        </g>
+        <!-- Far right -->
+        <g transform="translate(288 248)">
+          <circle r="42" fill="#ffc4d3"/>
+          <ellipse rx="25" ry="20" fill="#ff8fad" opacity="0.55"/>
+        </g>
+
+        <!-- Buds & baby flowers -->
+        <circle cx="122" cy="168" r="18" fill="#ffdde8"/>
+        <circle cx="278" cy="168" r="16" fill="#ffb7cc"/>
+        <circle cx="165" cy="118" r="14" fill="#ffdde8"/>
+        <circle cx="235" cy="122" r="14" fill="#ffb7cc"/>
+        <circle cx="200" cy="100" r="12" fill="#ffdde8"/>
+        <circle cx="148" cy="82" r="10" fill="#ffb7cc"/>
+        <circle cx="252" cy="82" r="10" fill="#ffdde8"/>
+
+        <!-- THE ENVELOPE (tucked in bouquet) -->
+        <g id="envelope-group" transform="translate(156 280) rotate(6)">
+          <!-- envelope body -->
+          <rect width="136" height="90" rx="5" fill="#fffdf8" stroke="#e8c9a0" stroke-width="1.2"/>
+          <!-- bottom fold lines -->
+          <path d="M0 90 L68 52 L136 90" fill="none" stroke="#e8c9a0" stroke-width="1"/>
+          <!-- flap -->
+          <path id="envelope-flap" d="M0 0 L68 52 L136 0 Z" fill="#f5e6cf" stroke="#e8c9a0" stroke-width="1"/>
+          <!-- wax seal -->
+          <circle cx="68" cy="48" r="13" fill="#8b2845"/>
+          <text x="64" y="53" fill="#fde8ef" font-size="13" font-family="serif">✿</text>
+        </g>
+
+      </svg>
+    </div>
+
+    <!-- CTA -->
+    <button class="cta-btn" id="read-btn" onclick="openEnvelope()">
+      <span class="btn-icon">💌</span>
+      Baca Pesan
+    </button>
+  </div>
+</div>
+
+<!-- PAGE 2: LETTER -->
+<div id="page2">
+  <canvas id="burst-canvas"></canvas>
+
+  <div class="letter-card" id="letter-card">
+    <div class="letter-stamp">🌹</div>
+
+    <!-- SVG decorative roses (corner) -->
+    <svg class="card-deco card-deco-tl" width="180" height="180" viewBox="0 0 100 100" fill="#9B3F5B">
+      <circle cx="50" cy="50" r="30"/><circle cx="50" cy="22" r="16"/><circle cx="78" cy="50" r="16"/><circle cx="50" cy="78" r="16"/><circle cx="22" cy="50" r="16"/>
+    </svg>
+    <svg class="card-deco card-deco-br" width="120" height="120" viewBox="0 0 100 100" fill="#9B3F5B">
+      <circle cx="50" cy="50" r="24"/><circle cx="50" cy="26" r="13"/><circle cx="74" cy="50" r="13"/><circle cx="50" cy="74" r="13"/><circle cx="26" cy="50" r="13"/>
+    </svg>
+
+    <p class="letter-to">Kepada Bub asha,</p>
+
+    <h2 class="letter-heading">
+      Web ini ,<br/>aku buat khusus untukmu.
+    </h2>
+
+    <div class="letter-divider"></div>
+
+    <p class="letter-body">
+      Gimana <em>Bub</em> bagus gaa??
+    </p>
+
+    <p class="letter-body">
+      kalau bagus tolong di rate yaa <em>Bub</em>.
+    </p>
+
+    <p class="letter-sign">— dengan penuh terimakasih,Pinut 🌹</p>
+
+    <button class="close-btn" onclick="closeMessage()">
+      ✕ &nbsp; Tutup Pesan
+    </button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-credit">Web by Sidiq</span>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">calmframe___</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
